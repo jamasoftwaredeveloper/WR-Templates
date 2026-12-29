@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+    --color-ink: #111827;
+    --color-accent: #1f4b99;
+    --color-accent-dark: #1a3e80;
+    --color-accent-soft: #e8eef8;
+    --color-surface: #f3f4f6;
+    --color-line: #e5e7eb;
+}
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    html {
+        @apply bg-surface;
+    }
+
+    body {
+        @apply bg-surface text-ink text-sm antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-1 outline-accent;
+    }
+
+    input:disabled,
+    select:disabled,
+    textarea:disabled,
+    button:disabled {
+        @apply cursor-not-allowed opacity-60;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-semibold text-gray-700 shadow-xs hover:bg-gray-50 whitespace-nowrap;
+    }
+    .btn-primary {
+        @apply border-accent bg-accent text-white hover:bg-accent-dark;
+    }
+    .btn-danger {
+        @apply border-red-200 bg-white text-red-700 hover:bg-red-50;
+    }
+    .btn-ghost {
+        @apply border-transparent bg-transparent font-medium text-gray-600 shadow-none hover:bg-gray-100;
+    }
+    .btn-sm {
+        @apply min-h-8 px-2 py-1 text-xs;
+    }
+    .input {
+        @apply block w-full min-w-0 rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-ink shadow-xs placeholder:text-gray-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20;
+    }
+    .label {
+        @apply mb-1 block text-xs font-medium text-gray-600;
+    }
+    .error {
+        @apply mt-1 text-xs text-red-600;
+    }
+    .panel {
+        @apply rounded-xl border border-line bg-white shadow-xs;
+    }
+    .panel-title {
+        @apply text-sm font-semibold;
+    }
+    .page {
+        @apply space-y-3 p-4 sm:p-6;
+    }
+    .table {
+        @apply w-full min-w-max text-left text-sm;
+    }
+    .table-fit {
+        @apply min-w-0;
+    }
+    .table-fit th {
+        @apply top-0;
+    }
+    @media (max-width: 1023px) {
+        .table.table-fit .col-project_type,
+        .table.table-fit .col-service_type,
+        .table.table-fit .col-start,
+        .table.table-fit .col-end,
+        .table.table-fit .col-secondary {
+            display: none;
+        }
+        .table.table-fit {
+            width: 100%;
+        }
+        .table.table-fit th,
+        .table.table-fit td {
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+        .table.table-fit select {
+            max-width: 100%;
+            min-width: 0;
+        }
+    }
+    .table th {
+        @apply sticky top-14 z-0 border-b border-line bg-gray-50 px-3 py-2.5 text-xs font-semibold tracking-wide text-gray-500 uppercase whitespace-nowrap;
+    }
+    .table td {
+        @apply border-b border-line px-3 py-2.5 align-middle;
+    }
+    .table tbody tr:hover td {
+        @apply bg-gray-50/80;
+    }
+    .table th.actions,
+    .table td.actions {
+        @apply sticky right-0 z-[1] bg-white;
+    }
+    .table thead th.actions {
+        @apply bg-gray-50;
+    }
+    .table tbody tr:hover td.actions {
+        @apply bg-gray-50;
+    }
+    .num {
+        @apply text-right tabular-nums whitespace-nowrap;
+    }
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2 py-0.5 text-xs whitespace-nowrap;
+    }
+    .link {
+        @apply font-medium text-accent hover:underline;
+    }
+    .nav-item {
+        @apply inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-950;
+    }
+    .nav-item.active {
+        @apply bg-accent-soft font-semibold text-accent;
+    }
+    .nav-stack .nav-item {
+        @apply flex w-full;
+    }
+}
