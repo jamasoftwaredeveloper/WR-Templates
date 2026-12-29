@@ -1,10 +1,12 @@
 # WR Records
 
-Aplicación para diligenciar las hojas de WR. Una sola persona la usa en este equipo y todo se guarda en MySQL.
+Aplicación para diligenciar las hojas de WR. Una sola persona la usa y todo se guarda en MySQL.
 
-La carpeta `apps/desktop` contiene la aplicación. `packages/core` tiene las reglas de negocio y las validaciones.
+- `apps/desktop`: app de escritorio
+- `apps/mobile`: app de teléfono
+- `packages/core`: reglas de negocio y validaciones
 
-`artisan` está dentro de `apps/desktop`. Ejecuta cada comando desde la carpeta indicada.
+`artisan` está dentro de cada app. Ejecuta cada comando desde la carpeta indicada.
 
 ## Requisitos
 
@@ -25,9 +27,9 @@ Crea la base MySQL:
 CREATE DATABASE wr_records CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-Si el usuario o la contraseña de MySQL no son `root` y vacío, cámbialos en `apps/desktop/.env`.
+Si el usuario o la contraseña de MySQL no son `root` y vacío, cámbialos en `apps/desktop/.env` y en `apps/mobile/.env`.
 
-### 2. Aplicación
+### 2. Escritorio
 
 ```bat
 cd apps\desktop
@@ -39,15 +41,29 @@ npm install
 npm run build
 ```
 
+### 3. Móvil
+
+```bat
+cd apps\mobile
+composer install
+copy .env.example .env
+php artisan key:generate
+php artisan migrate
+npm install
+npm run build
+```
+
 El seed crea el usuario de acceso local:
 
 | Correo | Contraseña |
 | --- | --- |
 | `admin@wr.local` | `Admin12345` |
 
-Si ya tenías la base `wr_records` de la instalación anterior, no hace falta crearla otra vez. Ejecuta `php artisan migrate --seed` en `apps/desktop` con el `.env` apuntando a MySQL.
+Si ya tenías la base `wr_records` de la instalación anterior, no hace falta crearla otra vez. Ejecuta `php artisan migrate --seed` en `apps/desktop` con el `.env` apuntando a MySQL. Luego `php artisan migrate` en `apps/mobile`.
 
 ## Arranque local
+
+Escritorio:
 
 ```bat
 cd apps\desktop
@@ -55,6 +71,19 @@ php artisan serve
 ```
 
 Abre `http://127.0.0.1:8000`. Entra con `admin@wr.local` y `Admin12345`.
+
+Móvil:
+
+```bat
+cd apps\mobile
+php artisan serve --host=0.0.0.0 --port=8002
+```
+
+Abre `http://127.0.0.1:8002`. En Chrome o Edge pulsa F12 y activa el modo dispositivo para verla como teléfono.
+
+Desde el celular, en la misma red Wi‑Fi, abre `http://IP-DE-TU-PC:8002`.
+
+Las dos apps usan la misma base `wr_records`: lo que guardes en una aparece en la otra.
 
 Al guardar un registro o un catálogo, el cambio queda de inmediato en MySQL, después de las validaciones del sistema.
 
