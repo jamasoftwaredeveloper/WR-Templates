@@ -4,7 +4,7 @@
     "type": "library",
     "license": "proprietary",
     "require": {
-        "php": "^8.4",
+        "php": "^8.3",
         "guzzlehttp/guzzle": "^7.8.2 || ^8.0",
         "illuminate/auth": "^13.0",
         "illuminate/cache": "^13.0",
@@ -19,7 +19,7 @@
     },
     "require-dev": {
         "orchestra/testbench": "^11.0",
-        "pestphp/pest": "^5.0"
+        "pestphp/pest": "^4.4"
     },
     "autoload": {
         "psr-4": {
@@ -43,6 +43,9 @@
         "test": "pest"
     },
     "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true

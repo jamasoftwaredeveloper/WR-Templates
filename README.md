@@ -10,7 +10,7 @@ Aplicación para diligenciar las hojas de WR. Una sola persona la usa y todo se 
 
 ## Requisitos
 
-- PHP 8.4, con las extensiones `zip`, `pdo_mysql`, `mbstring`, `openssl` y `fileinfo`
+- PHP 8.3 o superior, con las extensiones `zip`, `pdo_mysql`, `mbstring`, `openssl` y `fileinfo`
 - Composer
 - Node.js y npm
 - MySQL en marcha
